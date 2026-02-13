@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { NodePgDatabase, NodePgTransaction } from 'drizzle-orm/node-postgres';
 import { DATABASE_CONNECTION } from 'src/database/constants';
 import { CreateCategoryDto } from './dtos/create-category.dto';
 import * as schema from './schema';
@@ -11,8 +11,11 @@ export class CategoriesService {
     private readonly db: NodePgDatabase<typeof schema>,
   ) {}
 
-  async createCategory(createCategoryDto: CreateCategoryDto) {
-    return this.db
+  async createCategory(
+    createCategoryDto: CreateCategoryDto,
+    tx?: NodePgTransaction<any, any>,
+  ) {
+    return await (tx || this.db)
       .insert(schema.categories)
       .values(createCategoryDto)
       .returning();
@@ -26,8 +29,12 @@ export class CategoriesService {
     });
   }
 
-  async addCategoriesToPost(postId: number, categoryId: number) {
-    return await this.db
+  async addCategoriesToPost(
+    postId: number,
+    categoryId: number,
+    tx?: NodePgTransaction<any, any>,
+  ) {
+    return await (tx || this.db)
       .insert(schema.postToCategories)
       .values({
         postId,

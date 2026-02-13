@@ -7,5 +7,6 @@ import { CategoriesService } from './categories.service';
   imports: [DatabaseModule],
   controllers: [CategoriesController],
   providers: [CategoriesService],
+  exports: [CategoriesService],
 })
 export class CategoriesModule {}

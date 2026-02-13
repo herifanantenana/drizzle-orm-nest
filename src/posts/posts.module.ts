@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from 'src/database/database.module';
+import { CategoriesModule } from '../categories/categories.module';
+import { DatabaseModule } from '../database/database.module';
 import { PostsController } from './posts.controller';
 import { PostsService } from './posts.service';
 
 @Module({
-  imports: [DatabaseModule],
+  imports: [DatabaseModule, CategoriesModule],
   providers: [PostsService],
   controllers: [PostsController],
 })
