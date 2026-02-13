@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import { CreateUserDto } from './dtos/craete-user.dto';
+import { CreateProfileDto } from './dtos/create-profile.dto';
+import { CreateUserDto } from './dtos/create-user.dto';
 import { UsersService } from './users.service';
 
 @Controller('users')
@@ -14,5 +15,10 @@ export class UsersController {
   @Post()
   async createUser(@Body() body: CreateUserDto) {
     return this.userService.createUser(body);
+  }
+
+  @Post('profile')
+  async createProfile(@Body() body: CreateProfileDto) {
+    return this.userService.createProfileUser(body);
   }
 }

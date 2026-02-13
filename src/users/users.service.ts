@@ -1,9 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { DATABASE_CONNECTION } from '../database/constants';
+import { CreateProfileDto } from './dtos/create-profile.dto';
+import { CreateUserDto } from './dtos/create-user.dto';
 import * as schema from './schema';
 import { users } from './schema';
-import { CreateUserDto } from './dtos/craete-user.dto';
 
 @Injectable()
 export class UsersService {
@@ -13,10 +14,26 @@ export class UsersService {
   ) {}
 
   async getUsers() {
-    return this.db.query.users.findMany();
+    return this.db.query.users.findMany({
+      with: {
+        posts: {
+          columns: { id: true },
+          with: {
+            user: {
+              columns: { id: true },
+            },
+          },
+        },
+        profile: true,
+      },
+    });
   }
 
   async createUser(data: CreateUserDto) {
     return this.db.insert(users).values(data).returning();
+  }
+
+  async createProfileUser(data: CreateProfileDto) {
+    return this.db.insert(schema.profile).values(data).returning();
   }
 }
