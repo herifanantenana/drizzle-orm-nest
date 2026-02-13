@@ -16,6 +16,7 @@ export class PostsService {
         user: {
           columns: { id: true },
         },
+        postsToCategories: true,
       },
     });
   }
